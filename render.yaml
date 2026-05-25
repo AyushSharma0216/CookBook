@@ -45,8 +45,11 @@ services:
         sync: false        # paste your MongoDB Atlas connection string
       - key: APP_KEY
         generateValue: true
+      # cookie driver — Render's free disk is ephemeral, so file sessions
+      # would log everyone out every time the service sleeps. Cookie
+      # sessions live in the client's encrypted cookie instead.
       - key: SESSION_DRIVER
-        value: file
+        value: cookie
       - key: SESSION_LIFETIME
         value: "120"
       - key: SESSION_SAME_SITE
