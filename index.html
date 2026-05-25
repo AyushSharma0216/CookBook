@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CookBook — Cook together, eat happier</title>
+    <meta name="description" content="Share heirloom recipes, swap cooking tips, and discover dishes from home cooks across every kitchen." />
+    <!--
+      Anti-flash theme bootstrap.
+      Applies `class="dark"` to <html> before React mounts, so a returning
+      dark-mode user never sees a white flash on page load.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("cookbook:theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          if (t === "dark") document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = t;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

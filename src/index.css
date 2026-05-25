@@ -1,0 +1,419 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================================================================
+   THEME TOKENS
+   --------------------------------------------------------------------
+   Light palette in :root, dark palette under .dark. Every brand color
+   in tailwind.config.js reads from these variables, so every existing
+   `bg-cream-100` / `text-forest-700` etc. utility automatically adapts
+   when we flip <html class="dark">.
+   ================================================================== */
+:root {
+  /* Surfaces / page chrome */
+  --c-cream-50:  251 246 234;   /* #FBF6EA - elevated card */
+  --c-cream-100: 247 240 222;   /* #F7F0DE - page body bg */
+  --c-cream-200: 242 232 204;   /* #F2E8CC - input / chip bg */
+  --c-cream-300: 234 223 184;   /* #EADFB8 - deeper accent */
+
+  /* Type / borders */
+  --c-forest-50:  234 241 237;
+  --c-forest-400: 58 92 76;
+  --c-forest-500: 45 74 61;     /* secondary text */
+  --c-forest-600: 36 60 50;
+  --c-forest-700: 28 48 39;     /* primary text */
+  --c-forest-800: 21 36 29;
+
+  /* Brand orange */
+  --c-ember-400: 231 106 60;
+  --c-ember-500: 217 83 30;
+  --c-ember-600: 196 70 23;
+  --c-ember-700: 169 58 17;
+
+  /* Accents */
+  --c-sage-200: 216 227 204;
+  --c-sage-300: 191 208 174;
+  --c-sage-400: 168 190 147;
+
+  --c-peach-200: 251 217 184;
+  --c-peach-300: 248 195 148;
+  --c-peach-400: 244 172 110;
+
+  --c-butter-200: 248 226 156;
+  --c-butter-300: 244 212 114;
+  --c-butter-400: 239 195 74;
+
+  --c-rose-250:   244 199 184;
+
+  /* Shadows — warm forest tint in light, deep cool tint in dark */
+  --shadow-rgb:     36 60 50;
+  --shadow-a-soft:  0.12;
+  --shadow-a-card:  0.18;
+  --shadow-a-float: 0.25;
+
+  /* Glow rings — disabled in light mode, lit in dark mode */
+  --glow-ring:   0;
+  --glow-spread: 0;
+
+  /* Surface tints used for glass / scrollbar / focus rings */
+  --scrollbar-track: 247 240 222;
+  --scrollbar-thumb: 196 184 154;
+
+  /* Global motion token — used everywhere for theme transitions */
+  --theme-t: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Painted hero gradient (forest green in light, warmer/darker in
+     dark). Used by every page's painted SVG backdrop. */
+  --hero-grad-from:    #2E4A3D;
+  --hero-grad-via:     #2A4439;
+  --hero-grad-to:      #243C32;
+  --hero-vignette-mid: #1B2D25;
+  --hero-vignette-edge:#15241D;
+  --hero-blob-1:       #324E41;
+  --hero-blob-2:       #1F362C;
+  --hero-blob-3:       #1A2D24;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* ----------------------------------------------------------------
+     Surfaces — deliberately stepped so the card / section / input
+     hierarchy is obvious. Slight warm tilt (a touch of red over
+     blue) keeps the cooking-app vibe and avoids the "clinical
+     server room" feel of pure-cold dark themes. Inspired by
+     Linear, Vercel, and Notion's restrained warmth.
+
+       body    #0E0D11   — darkest, the page floor
+       card    #1A1820   — clear lift above body (+12)
+       hover   #242129   — section / hovered card
+       input   #2D2A33   — input + chip surface
+     ---------------------------------------------------------------- */
+  --c-cream-50:  26 24 32;       /* #1A1820 - elevated cards */
+  --c-cream-100: 14 13 17;       /* #0E0D11 - page body bg */
+  --c-cream-200: 36 33 41;       /* #242129 - section / hover */
+  --c-cream-300: 45 42 51;       /* #2D2A33 - inputs, chips, search */
+
+  /* ----------------------------------------------------------------
+     Forest = text + ink. Cool-neutral light tones with a hair of
+     warmth to harmonise with the warm-leaning surfaces. Spacing
+     between the steps is widened so muted text stays distinguishable
+     from primary text without being washed out.
+     ---------------------------------------------------------------- */
+  --c-forest-50:  30 28 36;      /* tiny inset accent surface */
+  --c-forest-400: 132 128 144;   /* tertiary — timestamps, meta */
+  --c-forest-500: 174 170 188;   /* secondary — descriptions */
+  --c-forest-600: 210 206 222;
+  --c-forest-700: 234 230 244;   /* primary — body + headings */
+  --c-forest-800: 246 244 252;   /* high-emphasis text */
+
+  /* ----------------------------------------------------------------
+     Ember — brand orange. Pulled a touch warmer and brighter so it
+     stays vivid against the deeper dark surfaces but doesn't glare.
+     ---------------------------------------------------------------- */
+  --c-ember-400: 246 132 90;
+  --c-ember-500: 235 108 62;
+  --c-ember-600: 210 88 42;
+  --c-ember-700: 178 70 28;
+
+  /* ----------------------------------------------------------------
+     Soft accents — muted just enough to live on dark cards without
+     screaming. The "200" variant is the deepest (used as a dim chip
+     surface), 300/400 are the readable foreground shades.
+     ---------------------------------------------------------------- */
+  --c-sage-200:  74 92 66;
+  --c-sage-300: 156 180 134;
+  --c-sage-400: 178 202 152;
+
+  --c-peach-200: 142 100 76;
+  --c-peach-300: 224 158 118;
+  --c-peach-400: 236 174 134;
+
+  --c-butter-200: 108 92 44;
+  --c-butter-300: 230 196 112;
+  --c-butter-400: 240 212 132;
+
+  --c-rose-250:   222 184 168;
+
+  /* ----------------------------------------------------------------
+     Shadows — pure-black at relatively heavy alpha so elevated
+     cards still cast a real shadow against the dark page. Drives
+     `shadow-soft`, `shadow-card`, `shadow-float`.
+     ---------------------------------------------------------------- */
+  --shadow-rgb:     0 0 0;
+  --shadow-a-soft:  0.50;
+  --shadow-a-card:  0.65;
+  --shadow-a-float: 0.80;
+
+  /* Subtle ember glow on `.shadow-glow` — keeps hover affordances
+     readable without overdoing the neon-rim look. */
+  --glow-ring:   0.32;
+  --glow-spread: 0.45;
+
+  --scrollbar-track: 14 13 17;
+  --scrollbar-thumb: 58 54 70;
+
+  /* Painted hero in dark mode — slightly elevated warm-dark neutrals
+     instead of the dark green that clashed with the body bg. The
+     decorative blobs are also neutralised so they texture the hero
+     without reintroducing green. */
+  --hero-grad-from:    #25212A;
+  --hero-grad-via:     #1F1C26;
+  --hero-grad-to:      #181520;
+  --hero-vignette-mid: #15121C;
+  --hero-vignette-edge:#0E0C14;
+  --hero-blob-1:       #2D2735;
+  --hero-blob-2:       #1F1B26;
+  --hero-blob-3:       #15121C;
+
+  color-scheme: dark;
+}
+
+/* ==================================================================
+   PAINTED-HERO SCOPE
+   --------------------------------------------------------------------
+   Wraps the dark painted-banner section. Pins `--c-cream-50` and
+   `--c-cream-100` to literal cream values for descendants so that
+   `text-cream-50/X` always renders cream-on-dark inside the hero,
+   regardless of theme.
+   ================================================================== */
+.painted-hero {
+  --c-cream-50:  251 246 234;
+  --c-cream-100: 247 240 222;
+}
+
+/* ==================================================================
+   BASE
+   ================================================================== */
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: rgb(var(--c-cream-100));
+    color: rgb(var(--c-forest-700));
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    /* Smooth body cross-fade when the theme flips. */
+    transition: background-color var(--theme-t), color var(--theme-t);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "DM Serif Display", "Playfair Display", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Visible, on-brand focus rings for keyboard users. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-ember-500) / 0.7);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* ==================================================================
+   THEME TRANSITIONS
+   --------------------------------------------------------------------
+   Targeted properties only — transitioning `all` causes layout jank
+   during page-load. We only fade colors / borders / shadows.
+   ================================================================== */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke,
+    box-shadow, text-decoration-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Opt-out for elements doing their own transitions (Framer Motion, etc.)
+   — add `data-no-theme-tx` and the global rule is suppressed. */
+[data-no-theme-tx],
+[data-no-theme-tx] *,
+[data-no-theme-tx]::before,
+[data-no-theme-tx]::after {
+  transition-property: none;
+}
+
+@layer components {
+  .italic-accent {
+    font-style: italic;
+    color: rgb(var(--c-ember-500));
+    font-family: "DM Serif Display", "Playfair Display", Georgia, serif;
+  }
+
+  .grain {
+    background-image: radial-gradient(
+        rgb(var(--c-forest-600) / 0.05) 1px,
+        transparent 1px
+      );
+    background-size: 22px 22px;
+  }
+
+  /* Subtle glass — used by sticky navs etc. so dark-mode chrome feels
+     elevated without being a flat block. */
+  .glass {
+    background: rgb(var(--c-cream-50) / 0.72);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 shadow-soft hover:shadow-card hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-transparent border border-cream-50/40 text-cream-50 hover:bg-cream-50 hover:text-forest-700 px-6 py-3 rounded-full font-medium transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-forest-700 hover:text-ember-500 px-4 py-2 rounded-full font-medium transition-all duration-300;
+  }
+}
+
+/* ==================================================================
+   DARK-MODE OVERRIDES FOR LEGACY HARDCODED WHITES
+   --------------------------------------------------------------------
+   Dozens of components use `hover:bg-white` / `focus:bg-white` to nudge
+   a card a touch brighter than `bg-cream-50` on hover. That looks great
+   in light mode but glaring in dark mode. We remap `bg-white` to our
+   elevated-surface token under .dark so every legacy usage stays tidy
+   without per-file rewrites. Inputs that use `bg-white` as a focus
+   state inherit the same remap.
+   ================================================================== */
+.dark .bg-white,
+.dark .hover\:bg-white:hover,
+.dark .focus\:bg-white:focus {
+  background-color: rgb(var(--c-cream-200));
+}
+
+/* ==================================================================
+   DARK-MODE GRADIENT FIXUPS
+   --------------------------------------------------------------------
+   `forest-500` is both the text-tone color AND the dark-green
+   decorative stop used in avatar / hero / banner gradients. In dark
+   mode we need text to invert (light grey), but the decorative
+   gradients still want a deep brand-green end-stop — otherwise the
+   avatar gradient reads "orange → cloud grey" which is jarring.
+   We pin the gradient stops to hand-tuned dark-green values without
+   touching every component using them. Same fix for the rich
+   forest-700 → forest-500 banners on Collections / Pantry / etc.
+   ================================================================== */
+.dark .to-forest-500 {
+  --tw-gradient-to: #29463A var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark .from-forest-700 {
+  --tw-gradient-from: #182A22 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(24 42 34 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark .from-forest-500 {
+  --tw-gradient-from: #29463A var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(41 70 58 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+/* ==================================================================
+   DARK-MODE BRAND-SURFACE LOCK
+   --------------------------------------------------------------------
+   Solid `bg-forest-*` surfaces (Footer, hero CTA bands, dark recipe
+   plates on the Landing page, etc.) act as fixed brand chrome — they
+   should stay rich dark-green in dark mode, NOT flip to "light grey"
+   the way the text-token role of forest-* requires. We also re-pin
+   `--c-cream-50` inside these surfaces so cream-on-forest text retains
+   its proper cream colour (otherwise descendants pick up the dark
+   cream-50 token meant for elevated card surfaces and disappear).
+   ================================================================== */
+.dark .bg-forest-500,
+.dark .bg-forest-600,
+.dark .bg-forest-700,
+.dark .bg-forest-800 {
+  --c-cream-50:  251 246 234;
+  --c-cream-100: 247 240 222;
+}
+.dark .bg-forest-500 { background-color: #29463A; }
+.dark .bg-forest-600 { background-color: #20382C; }
+.dark .bg-forest-700 { background-color: #182A22; }
+.dark .bg-forest-800 { background-color: #122017; }
+
+/* ==================================================================
+   SCROLLBAR — hidden globally
+   Scrolling still works on the page, sidebars, and horizontal rails —
+   only the visible bar is gone. Covers Webkit (Chrome/Safari/Edge),
+   Firefox, and legacy IE/Edge.
+   ================================================================== */
+*::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none;
+}
+* {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* legacy IE / Edge */
+}
+
+/* ==================================================================
+   MISC ANIMATIONS (unchanged)
+   ================================================================== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--c-cream-50) / 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer-sweep 1.4s ease-in-out infinite;
+}
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.step-shake {
+  animation: step-shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes step-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  12%,
+  36%,
+  60%,
+  84% {
+    transform: translateX(-5px);
+  }
+  24%,
+  48%,
+  72% {
+    transform: translateX(5px);
+  }
+}
