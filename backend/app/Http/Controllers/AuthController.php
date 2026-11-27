@@ -65,6 +65,24 @@ class AuthController extends Controller
                 'error' => $e->getMessage(),
                 'email' => $data['email'],
             ]);
+
+            // Local dev fallback: if the configured SMTP creds don't work
+            // (common when the Gmail App Password is revoked or missing),
+            // log the OTP code so the developer can finish the signup flow
+            // by reading it from storage/logs/laravel.log. Never used in
+            // production — real users must receive the email.
+            if (app()->environment('local')) {
+                Log::warning('Signup OTP (dev fallback — read code below)', [
+                    'email' => $data['email'],
+                    'code'  => $code,
+                ]);
+                return response()->json([
+                    'message'        => 'Verification code generated. (Dev: mail failed — read code from storage/logs/laravel.log)',
+                    'expires_in_sec' => 600,
+                    'dev_fallback'   => true,
+                ]);
+            }
+
             return response()->json([
                 'message' => 'Couldn\'t send the verification email. Try again in a minute.',
             ], 502);

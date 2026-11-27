@@ -16,6 +16,6 @@ return [
      */
     'emails' => array_filter(array_map('trim', explode(',', env(
         'ADMIN_EMAILS',
-        'cookbook016002@gmail.com'
+        'cookbook0086@gmail.com'
     )))),
 ];
