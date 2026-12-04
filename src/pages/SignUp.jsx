@@ -7,20 +7,47 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  Heart,
-  Leaf,
-  Users,
-  Globe,
-  CreditCard,
   KeyRound,
   ChevronLeft,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ScrollProgressBar from "../components/ScrollProgressBar";
+import { ScrollReveal, ScrollFloat } from "../components/scroll";
 import { BasilLeaf, Tomato, Pizza, ChiliPepper } from "../components/FoodIllustrations";
 import { api, ApiError, googleAuthUrl } from "../lib/api";
 import { useAuth } from "../lib/auth";
+
+/** Warm painted canvas for the FORM side — matches the landing page's
+ *  ScrollStory stage so the auth pages share the same tactile world. */
+function PaintedFormCanvas() {
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none select-none"
+      viewBox="0 0 700 1000"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="suFormWash" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%"   stopColor="rgb(var(--c-cream-100))" />
+          <stop offset="100%" stopColor="rgb(var(--c-cream-200))" />
+        </linearGradient>
+        <filter id="suFormGrain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="13" />
+          <feColorMatrix values="0 0 0 0 0.70  0 0 0 0 0.55  0 0 0 0 0.32  0 0 0 0.06 0" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
+      </defs>
+      <rect width="700" height="1000" fill="url(#suFormWash)" />
+      <ellipse cx="580" cy="160" rx="260" ry="140" fill="#EFC34A" opacity="0.18" />
+      <ellipse cx="140" cy="820" rx="300" ry="170" fill="#A8BE93" opacity="0.22" />
+      <ellipse cx="600" cy="780" rx="220" ry="120" fill="#F0B88C" opacity="0.18" />
+      <rect width="700" height="1000" fill="#8A6A3A" filter="url(#suFormGrain)" opacity="0.6" />
+    </svg>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* Organic painted green panel — wavy edges, matte, painted texture   */
@@ -295,11 +322,23 @@ export default function SignUp() {
 
   return (
     <div className="min-h-screen bg-cream-100 text-forest-700">
+      <ScrollProgressBar />
       <Navbar />
 
       {/* Two-column hero — green panel is now an organic painted shape */}
-      <section className="relative px-4 sm:px-6 pt-6 pb-10">
-        <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-0">
+      <section className="relative px-4 sm:px-6 pt-6 pb-10 overflow-hidden">
+        {/* Ambient floating ingredients — same visual thread as the landing. */}
+        <ScrollFloat range={160} rotate={10} className="pointer-events-none absolute top-24 right-4 w-10 sm:w-14 opacity-70 z-10 hidden md:block">
+          <BasilLeaf flip />
+        </ScrollFloat>
+        <ScrollFloat range={200} rotate={-8} delay={0.1} className="pointer-events-none absolute top-1/2 left-6 w-9 sm:w-12 opacity-70 z-10 hidden md:block">
+          <Tomato />
+        </ScrollFloat>
+        <ScrollFloat range={140} rotate={12} className="pointer-events-none absolute bottom-24 right-1/3 w-8 sm:w-10 opacity-65 z-10 hidden md:block">
+          <ChiliPepper />
+        </ScrollFloat>
+
+        <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-0 relative">
           {/* LEFT: organic painted green panel */}
           <div className="painted-hero relative text-cream-50 min-h-[640px] lg:min-h-[820px]">
             <PaintedGreenPanel />
@@ -386,45 +425,51 @@ export default function SignUp() {
 
           </div>
 
-          {/* RIGHT: form panel */}
-          <div className="bg-cream-100 px-6 sm:px-12 lg:px-14 py-10 sm:py-14 flex flex-col">
+          {/* RIGHT: form panel — painted warm canvas matches the landing. */}
+          <div className="relative px-6 sm:px-12 lg:px-14 py-10 sm:py-14 flex flex-col overflow-hidden">
+            <PaintedFormCanvas />
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="max-w-md mx-auto w-full"
+              className="relative z-10 max-w-md mx-auto w-full"
             >
-              <h2 className="font-serif text-4xl sm:text-[2.6rem] text-forest-700 text-center leading-tight">
-                Create your account
-              </h2>
-              <p className="text-center text-forest-500/70 mt-2 text-[14px]">
-                Let's start cooking together 👨‍🍳
-              </p>
+              <ScrollReveal>
+                <p className="font-hand text-ember-500 text-center text-xl mb-1">
+                  ~ pull up a stool ~
+                </p>
+                <h2 className="font-serif text-4xl sm:text-[2.6rem] text-forest-700 text-center leading-tight">
+                  Create your <span className="italic text-ember-500">account</span>
+                </h2>
+                <p className="text-center text-forest-500/70 mt-2 text-[14px]">
+                  Let's start cooking together 👨‍🍳
+                </p>
+              </ScrollReveal>
 
               {/* OAuth */}
-              <div className="mt-7 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.location.href = googleAuthUrl();
-                  }}
-                  className="w-full flex items-center justify-center gap-3 bg-cream-50 hover:bg-white border border-forest-500/10 hover:border-forest-500/25 rounded-full py-3 text-[14px] font-medium text-forest-700 transition-all duration-300 hover:shadow-soft"
-                >
-                  <GoogleMark />
-                  Continue with Google
-                </button>
-                <button className="w-full flex items-center justify-center gap-3 bg-cream-50 hover:bg-white border border-forest-500/10 hover:border-forest-500/25 rounded-full py-3 text-[14px] font-medium text-forest-700 transition-all duration-300 hover:shadow-soft">
-                  <Mail size={16} />
-                  Continue with Email
-                </button>
-              </div>
+              <ScrollReveal delay={0.08}>
+                <div className="mt-7 space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.location.href = googleAuthUrl();
+                    }}
+                    className="w-full flex items-center justify-center gap-3 bg-cream-50 hover:bg-white border border-forest-500/15 hover:border-forest-500/30 rounded-full py-3.5 text-[14px] font-medium text-forest-700 transition-all duration-300 hover:shadow-float hover:-translate-y-0.5"
+                  >
+                    <GoogleMark />
+                    Continue with Google
+                  </button>
+                </div>
 
-              {/* OR divider */}
-              <div className="flex items-center gap-4 my-7">
-                <div className="flex-1 h-px bg-forest-500/15" />
-                <span className="text-forest-500/60 text-[12px]">or</span>
-                <div className="flex-1 h-px bg-forest-500/15" />
-              </div>
+                {/* OR divider */}
+                <div className="flex items-center gap-4 my-7">
+                  <div className="flex-1 h-px bg-forest-500/15" />
+                  <span className="font-hand text-forest-500/70 text-[13px]">
+                    or with email
+                  </span>
+                  <div className="flex-1 h-px bg-forest-500/15" />
+                </div>
+              </ScrollReveal>
 
               {/* Step indicator — three little pills so the user knows
                   how far into the wizard they are. */}
@@ -569,18 +614,20 @@ export default function SignUp() {
                 </button>
               </form>
 
-              <p className="text-center text-[13px] text-forest-500/70 mt-5">
-                Already have an account?{" "}
-                <Link
-                  to="/login"
-                  className="text-ember-500 hover:text-ember-600 font-medium"
-                >
-                  Log in
-                </Link>
-              </p>
+              <ScrollReveal delay={0.3}>
+                <p className="text-center text-[13px] text-forest-500/70 mt-5">
+                  Already have an account?{" "}
+                  <Link
+                    to="/login"
+                    className="text-ember-500 hover:text-ember-600 font-medium"
+                  >
+                    Log in
+                  </Link>
+                </p>
+              </ScrollReveal>
 
               {/* Quote testimonial */}
-              <div className="mt-8 bg-cream-200/70 rounded-3xl p-6 relative overflow-hidden">
+              <ScrollReveal delay={0.38} className="mt-8 bg-cream-50/70 backdrop-blur-sm rounded-3xl p-6 relative overflow-hidden border border-forest-500/10 shadow-soft">
                 <div className="absolute top-3 left-4 text-ember-500/40 text-4xl font-serif leading-none">
                   "
                 </div>
@@ -601,7 +648,7 @@ export default function SignUp() {
                     <div className="text-[11px] text-ember-500">Home Cook</div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             </motion.div>
           </div>
         </div>
