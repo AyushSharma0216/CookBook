@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Flame } from "lucide-react";
+import { ScrollReveal, ScrollFloat } from "./scroll";
+import { BasilLeaf, Tomato, ChiliPepper } from "./FoodIllustrations";
 
 /* ------------------------------------------------------------------ */
 /* Tiny illustrations centered inside each polaroid card              */
@@ -218,13 +220,20 @@ export default function Community() {
         />
       </svg>
 
+      {/* Ambient floaters — same thread. */}
+      <ScrollFloat range={220} rotate={14} className="pointer-events-none absolute top-16 left-4 sm:left-10 w-10 sm:w-14 opacity-75 z-0">
+        <BasilLeaf />
+      </ScrollFloat>
+      <ScrollFloat range={180} rotate={-8} delay={0.1} className="pointer-events-none absolute top-1/2 right-4 sm:right-20 w-9 sm:w-12 opacity-75 z-0 hidden md:block">
+        <ChiliPepper />
+      </ScrollFloat>
+      <ScrollFloat range={160} rotate={8} className="pointer-events-none absolute bottom-10 left-1/4 w-8 sm:w-10 opacity-65 z-0 hidden md:block">
+        <Tomato />
+      </ScrollFloat>
+
       <div className="mx-auto max-w-7xl grid lg:grid-cols-12 gap-10 items-center">
         {/* LEFT: copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <ScrollReveal
           className="lg:col-span-5 relative"
         >
           {/* faint decorative leaf branch */}
@@ -264,7 +273,7 @@ export default function Community() {
             see when 18 people cook the same recipe on the same night. The
             community feed is where the kitchen lives.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         {/* RIGHT: tilted polaroids + floating chips */}
         <div className="lg:col-span-7 relative">

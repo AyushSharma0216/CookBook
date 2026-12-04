@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star, Heart, Clock } from "lucide-react";
 import {
@@ -148,12 +149,34 @@ function PaintedBackdrop() {
 }
 
 export default function Hero() {
+  const sectionRef = useRef(null);
+
+  // scroll-linked parallax — the hero stays "in frame" a bit longer
+  // as you scroll past, so the handoff into ScrollStory below feels
+  // like one continuous camera pan.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const pSmooth = useSpring(scrollYProgress, {
+    stiffness: 80, damping: 20, mass: 0.6,
+  });
+  const bgY     = useTransform(pSmooth, [0, 1], [0,   -80]);
+  const bowlY   = useTransform(pSmooth, [0, 1], [0,  -140]);
+  const bowlRot = useTransform(pSmooth, [0, 1], [0,     8]);
+  const copyY   = useTransform(pSmooth, [0, 1], [0,    40]);
+  const copyOp  = useTransform(pSmooth, [0, 0.6, 1], [1, 0.6, 0.15]);
+  const cardsY  = useTransform(pSmooth, [0, 1], [0,   -70]);
+  const indicatorOp = useTransform(pSmooth, [0, 0.15], [1, 0]);
+
   return (
-    <section className="painted-hero relative pt-2 sm:pt-4 pb-24 sm:pb-28 overflow-visible">
+    <section ref={sectionRef} className="painted-hero relative pt-2 sm:pt-4 pb-24 sm:pb-28 overflow-visible">
       {/* Organic painted backdrop spans wider than content */}
       <div className="relative w-full">
         <div className="relative min-h-[610px] sm:min-h-[650px] px-4 sm:px-8">
-          <PaintedBackdrop />
+          <motion.div style={{ y: bgY }} className="absolute inset-0 pointer-events-none">
+            <PaintedBackdrop />
+          </motion.div>
 
           {/* Tiny scattered decorative elements outside the painted shape */}
           <motion.div
@@ -182,7 +205,7 @@ export default function Hero() {
           <div className="relative z-20 mx-auto max-w-7xl pt-12 sm:pt-16 pb-8">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* LEFT */}
-              <div className="lg:col-span-6 relative">
+              <motion.div style={{ y: copyY, opacity: copyOp }} className="lg:col-span-6 relative">
                 <motion.p
                   initial="hidden"
                   animate="show"
@@ -243,10 +266,10 @@ export default function Hero() {
                 >
                   <ChiliPepper />
                 </motion.div>
-              </div>
+              </motion.div>
 
               {/* RIGHT — pasta plate overlapping the painted shape */}
-              <div className="lg:col-span-6 relative min-h-[375px]">
+              <motion.div style={{ y: cardsY }} className="lg:col-span-6 relative min-h-[375px]">
                 {/* loose scattered basil around the bowl */}
                 <motion.div
                   animate={{ y: [0, -10, 0], rotate: [0, 8, 0] }}
@@ -294,23 +317,31 @@ export default function Hero() {
                 </motion.div>
 
                 {/* The pasta bowl — SVG illustration matching the editorial,
-                    painterly style of the rest of the page. */}
+                    painterly style of the rest of the page. Outer wrapper
+                    carries the scroll-linked parallax (y + slight tilt);
+                    inner wrappers carry the entrance animation and the
+                    endless idle float so the three motions don't fight. */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  transition={{ duration: 0.9, ease: "easeOut" }}
+                  style={{ y: bowlY, rotate: bowlRot }}
                   className="relative mx-auto aspect-square w-[88%] max-w-[480px] z-10"
                 >
                   <motion.div
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 6,
-                      ease: "easeInOut",
-                    }}
-                    className="absolute inset-0 drop-shadow-[0_30px_40px_rgba(10,20,15,0.45)]"
+                    initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
+                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.9, ease: "easeOut" }}
+                    className="absolute inset-0"
                   >
-                    <PastaBowl className="w-full h-full" />
+                    <motion.div
+                      animate={{ y: [0, -10, 0] }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: 6,
+                        ease: "easeInOut",
+                      }}
+                      className="absolute inset-0 drop-shadow-[0_30px_40px_rgba(10,20,15,0.45)]"
+                    >
+                      <PastaBowl className="w-full h-full" />
+                    </motion.div>
                   </motion.div>
                 </motion.div>
 
@@ -375,9 +406,32 @@ export default function Hero() {
                     <span className="text-[11px] text-forest-500/70">+24</span>
                   </div>
                 </motion.div>
-              </div>
+              </motion.div>
             </div>
           </div>
+
+          {/* Scroll-down indicator — fades out as soon as the reader
+              scrolls. Sits just below the hero content so it doesn't
+              fight the floating cards. */}
+          <motion.div
+            style={{ opacity: indicatorOp }}
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-cream-50/70 pointer-events-none"
+          >
+            <span className="font-hand text-[13px] tracking-wide text-ember-400 mb-1">
+              scroll the story
+            </span>
+            <motion.div
+              animate={{ y: [0, 6, 0], opacity: [0.6, 1, 0.6] }}
+              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+              className="h-7 w-5 rounded-full border border-cream-50/50 grid place-items-start pt-1"
+            >
+              <motion.span
+                animate={{ y: [0, 6, 0] }}
+                transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+                className="h-1.5 w-1 rounded-full bg-cream-50/80"
+              />
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

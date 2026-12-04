@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Flame, Star, Heart } from "lucide-react";
-import { BasilLeaf } from "./FoodIllustrations";
+import { BasilLeaf, Tomato, ChiliPepper } from "./FoodIllustrations";
+import { ScrollReveal, ScrollFloat } from "./scroll";
 import { api } from "../lib/api";
 import { pickRecipeCover } from "../lib/recipeCover";
 
@@ -130,10 +131,21 @@ export default function Recipes() {
         />
       </svg>
 
+      {/* Ambient floaters — visual thread with the sections above. */}
+      <ScrollFloat range={200} rotate={-12} className="pointer-events-none absolute top-20 right-6 sm:right-16 w-10 sm:w-14 opacity-75 z-0">
+        <BasilLeaf flip />
+      </ScrollFloat>
+      <ScrollFloat range={260} rotate={10} delay={0.1} className="pointer-events-none absolute top-1/3 left-4 sm:left-10 w-9 sm:w-12 opacity-75 z-0 hidden md:block">
+        <Tomato />
+      </ScrollFloat>
+      <ScrollFloat range={180} rotate={-6} className="pointer-events-none absolute bottom-20 right-1/4 w-8 sm:w-10 opacity-70 z-0 hidden md:block">
+        <ChiliPepper />
+      </ScrollFloat>
+
       <div className="mx-auto max-w-7xl relative">
         {/* HEADING */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-          <div>
+          <ScrollReveal>
             <p className="font-hand text-ember-500 text-2xl mb-1">
               freshly cooked ~
             </p>
@@ -146,7 +158,7 @@ export default function Recipes() {
               <br className="hidden sm:block" />
               Tested, loved, and ready for your kitchen tonight.
             </p>
-          </div>
+          </ScrollReveal>
           <Link
             to="/signup"
             className="inline-flex items-center gap-2 text-forest-700 hover:text-ember-500 transition-colors text-[14px] font-medium whitespace-nowrap group"

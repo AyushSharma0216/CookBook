@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Image as ImageIcon, Search, Users, Timer } from "lucide-react";
+import { ScrollReveal, ScrollFloat } from "./scroll";
+import { BasilLeaf, Tomato, ChiliPepper } from "./FoodIllustrations";
 
 const features = [
   {
@@ -49,15 +51,22 @@ export default function Features() {
         />
       </svg>
 
+      {/* Ambient floating ingredients — the same visual thread that
+          runs through Hero and ScrollStory. They drift slowly as the
+          reader scrolls past, so the whole page feels like one film. */}
+      <ScrollFloat range={180} rotate={10} className="pointer-events-none absolute -top-2 left-4 sm:left-10 w-10 sm:w-14 opacity-80 z-0">
+        <BasilLeaf />
+      </ScrollFloat>
+      <ScrollFloat range={220} rotate={-8} delay={0.1} className="pointer-events-none absolute top-24 right-6 sm:right-16 w-9 sm:w-12 opacity-80 z-0">
+        <Tomato />
+      </ScrollFloat>
+      <ScrollFloat range={160} rotate={14} className="pointer-events-none absolute bottom-10 left-1/3 w-8 sm:w-10 opacity-70 z-0 hidden sm:block">
+        <ChiliPepper />
+      </ScrollFloat>
+
       <div className="relative mx-auto max-w-7xl grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* LEFT: heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-4 lg:pt-6"
-        >
+        <ScrollReveal className="lg:col-span-4 lg:pt-6">
           <p className="font-hand text-ember-500 text-2xl mb-3">
             ~ why our kitchen ~
           </p>
@@ -69,7 +78,7 @@ export default function Features() {
             Forget the polished food magazines. We celebrate the messy,
             beautiful, soulful cooking that happens in every home kitchen.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         {/* RIGHT: horizontal row of tall cards */}
         <div className="lg:col-span-8">
@@ -77,31 +86,27 @@ export default function Features() {
             {features.map((f, i) => {
               const Icon = f.icon;
               return (
-                <motion.div
+                <ScrollReveal
                   key={f.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    delay: i * 0.08,
-                    duration: 0.6,
-                    ease: "easeOut",
-                  }}
-                  whileHover={{ y: -8 }}
-                  className={`${f.bg} rounded-[1.75rem] p-5 sm:p-6 pt-6 shadow-soft hover:shadow-card transition-shadow duration-300 cursor-pointer flex flex-col min-h-[265px] sm:min-h-[300px]`}
+                  delay={i * 0.08}
+                  y={36}
                 >
-                  {/* White circular icon bubble */}
-                  <div className="h-11 w-11 rounded-full bg-cream-50 grid place-items-center shadow-sm mb-5">
-                    <Icon size={20} className={f.iconColor} />
-                  </div>
+                  <motion.div
+                    whileHover={{ y: -8 }}
+                    className={`${f.bg} rounded-[1.75rem] p-5 sm:p-6 pt-6 shadow-soft hover:shadow-card transition-shadow duration-300 cursor-pointer flex flex-col min-h-[265px] sm:min-h-[300px]`}
+                  >
+                    <div className="h-11 w-11 rounded-full bg-cream-50 grid place-items-center shadow-sm mb-5">
+                      <Icon size={20} className={f.iconColor} />
+                    </div>
 
-                  <h3 className="font-serif text-[1.35rem] sm:text-2xl text-forest-700 leading-[1.15] whitespace-pre-line">
-                    {f.title}
-                  </h3>
-                  <p className="mt-3 text-forest-500/75 text-[13px] leading-relaxed">
-                    {f.desc}
-                  </p>
-                </motion.div>
+                    <h3 className="font-serif text-[1.35rem] sm:text-2xl text-forest-700 leading-[1.15] whitespace-pre-line">
+                      {f.title}
+                    </h3>
+                    <p className="mt-3 text-forest-500/75 text-[13px] leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </motion.div>
+                </ScrollReveal>
               );
             })}
           </div>
